@@ -6,6 +6,10 @@ from core.git_analyzer import (
     filter_by_developer,
     get_developer_list,
     get_developer_stats,
+    get_day_of_week_activity,
+    get_cumulative_growth,
+    get_file_type_summary,
+    create_demo_repository,
 )
 
 
@@ -151,3 +155,26 @@ def test_get_developer_stats(tmp_path):
     none_stats = get_developer_stats(result, "Ghost")
     assert none_stats["commits"] == 0
     assert none_stats["additions"] == 0
+
+
+def test_analytics_and_demo_helpers(tmp_path):
+    repo_path = make_multi_author_repo(tmp_path)
+    result = analyze_repository(str(repo_path))
+
+    dow_df = get_day_of_week_activity(result)
+    assert len(dow_df) == 7
+    assert dow_df["commits"].sum() == 3
+
+    cum_df = get_cumulative_growth(result)
+    assert not cum_df.empty
+    assert cum_df["cumulative_commits"].iloc[-1] == 3
+
+    file_df = get_file_type_summary(str(repo_path))
+    assert not file_df.empty
+    assert ".txt" in file_df["extension"].values
+
+    demo_dir = tmp_path / "test_demo"
+    demo_path = create_demo_repository(str(demo_dir))
+    demo_res = analyze_repository(demo_path)
+    assert len(demo_res.commits) >= 10
+    assert len(get_developer_list(demo_res)) == 4

@@ -1,4 +1,4 @@
-# Developer Contribution Visualizer
+# Developer Contribution Visualizer Pro
 
 **CBCA321 Project #6**  
 **Student:** Arnav Rajput  
@@ -8,73 +8,80 @@
 
 ## Overview
 
-The **Developer Contribution Visualizer** is a Python and Streamlit desktop web application that analyzes local Git repositories. It turns raw commit histories into structured developer contribution metrics, interactive visual charts, and filterable tables.
+The **Developer Contribution Visualizer Pro** is an executive-grade Git intelligence and developer analytics dashboard built with Python, Streamlit, and Plotly. It transforms raw local Git commit histories into visual team velocity metrics, contributor rankings, code churn analysis, and repository health diagnostics.
 
 ---
 
-## Assessment 3: Feature Implementation
+## 🎨 Theme Customization Engine
 
-### 1. Crucial Feature Implemented
-**End-to-End Developer Contribution Analysis & Reactive Developer Filtering**
+The visualizer includes a real-time **Visual Theme Engine** in the sidebar that dynamically adapts all card containers, glowing borders, typography, and Plotly chart color scales:
 
-In Assessment 3, the developer contribution analysis and filtering capability was developed into a near-complete, production-grade feature connecting the presentation layer, analytical business logic, and automated tests.
-
----
-
-### 2. How the Feature Works
-
-1. **Repository Ingestion & Validation**:
-   - The user inputs any local Git directory path into the sidebar.
-   - The backend validates that the path exists, is a directory, and contains a readable Git repository before attempting to parse commit objects.
-   - Empty repositories (zero commits) and invalid paths are caught gracefully with friendly alerts instead of application crashes.
-
-2. **Contribution Aggregation**:
-   - Commit history is processed using `GitPython` to extract author identities, commit hashes, dates, messages, file count, insertions (additions), and deletions.
-   - Metrics are aggregated by author and by date using `pandas`.
-
-3. **Reactive Contributor Filtering**:
-   - The sidebar dynamically populates a dropdown with all unique contributors found in the repository, along with an **"All developers"** option.
-   - Selecting an individual contributor immediately updates all components across the dashboard:
-     - **Profile Banner**: Displays the contributor's name, commit count, percentage share of total repository commits, active days, and active date span.
-     - **KPI Metric Cards**: Displays individual commits, total additions, total deletions, and files changed with contextual indicators (net lines added, active days).
-     - **Code Impact Chart**: Displays a dedicated comparison bar chart of Lines Added vs. Lines Deleted for that contributor.
-     - **Activity Over Time Chart**: Plots the contributor's specific timeline of commits, additions, and deletions over time.
-     - **Contribution Summary Table**: Isolates the contributor's aggregated metrics.
-     - **Commit Details Table**: Lists only commits authored by that specific contributor, sorted in reverse-chronological order.
-
-4. **All-Developers View**:
-   - Selecting "All developers" preserves the global view, showing team-wide commit rankings, overall repo velocity, and full commit histories.
+1. **🌌 Cyberpunk Neon (Default)**: Deep obsidian background with electric cyan (`#06b6d4`), violet (`#8b5cf6`), and neon emerald accents.
+2. **🔥 Sunset Obsidian**: Dark volcanic palette with vibrant sunset orange (`#f97316`) and golden amber (`#eab308`).
+3. **🌿 Matrix Emerald**: Deep forest slate with jade emerald (`#10b981`), mint teal, and matrix highlights.
+4. **⚡ Royal Sapphire**: Midnight blue glassmorphism with royal sapphire (`#2563eb`) and arctic blue (`#38bdf8`).
 
 ---
 
-### 3. Changes in Business Logic (`core/git_analyzer.py`)
+## 🚀 Key Features & Visual Capabilities
 
-- **Edge-Case Validation (`validate_repository`)**:
-  - Validates against empty strings, whitespace, and non-directories before invoking GitPython constructors.
-- **Empty & Headless Repository Safety (`analyze_repository`)**:
-  - Safely checks `repo.head.is_valid()` and handles `GitCommandError` and `ValueError` for newly initialized repositories with zero commits, returning structured empty DataFrames rather than crashing.
-- **Author Discovery (`get_developer_list`)**:
-  - Added helper to extract a clean, sorted list of unique contributor names.
-- **Detailed Contributor Statistics (`get_developer_stats`)**:
-  - Added helper calculating total commits, additions, deletions, changed files, net code volume (`additions - deletions`), count of unique active days, first commit date, and last commit date.
-- **Robust Filtering (`filter_by_developer`)**:
-  - Handles string whitespace trimming, cleanly falls back to the full dataset when "All developers" is selected, and produces a valid empty schema when filtering for non-existent authors.
+### 1. Zero-Friction Instant Startup & Auto-Loading
+- **Instant Initialization**: Automatically detects and loads your project repository (`D:\CLOUD PRO\CBCA321-PROJECT-ARNAV`) on launch.
+- **`📁 My Project` Preset**: One-click reload of your local repository.
+- **`✨ Team Demo` Preset**: Instantly provisions a realistic **4-developer, 16-commit multi-contributor showcase** across multiple modules for viva presentations.
 
 ---
 
-### 4. Changes in User Interface (`app/main.py`)
+### 2. 🛡️ Repository Health & Hygiene Index
+- Real-time **Plotly Gauge Meter (0–100%)** scoring code churn stability, commit consistency, and documentation coverage with clear health verdicts (e.g. *Exceptional Health*, *Production Grade*).
 
-- **Error Resilience & State Reset**:
-  - Added explicit session state cleanup and a **Reset** button to prevent previous analysis data from persisting when an invalid path or new repository is analyzed.
-- **Viva-Ready Contributor Filter**:
-  - Integrated the contributor dropdown in the sidebar with live repository metadata (total contributors count, total commit count).
-- **Contributor Profile Header**:
-  - Highlights the selected contributor's role with a percentage calculation (`X% of total repo commits`) and active timeframe.
-- **Adaptive Visualizations**:
-  - **Left Chart**: Dynamically renders "Commits by Developer" in team view, and shifts to "Code Impact: Lines Added vs Deleted" with distinct color styling (`#10b981` green for additions, `#ef4444` red for deletions) in contributor view.
-  - **Right Chart**: Plots date-based project velocity, responding directly to the developer filter.
-- **Formatted Tables**:
-  - Standardized column headers and formatted dates to ISO `YYYY-MM-DD` strings for readability during demonstrations.
+---
+
+### 3. 💎 Executive Glassmorphic Metric Ribbon
+Four cards with subtle gradients and delta indicators:
+- **Total Commits**: Formatted count + percentage share of the repository.
+- **Lines Added**: Formatted insertions (`+1,403`) + Net codebase growth (`+1,176 lines`).
+- **Lines Deleted**: Code churn indicator (`-227`).
+- **Files Changed**: Distinct files modified + active working days count.
+
+---
+
+### 4. 🗂️ 5-Tab Interactive Analytics Workspace
+
+#### Tab 1: 📊 Executive Overview
+- **Commits by Contributor**: Interactive bar chart with theme-based gradient coloring and data labels.
+- **Contribution Share (Donut Chart)**: Plotly donut chart highlighting each author's proportion of total commits.
+- **Cumulative Codebase Growth (Area Chart)**: Tracks net lines of code and cumulative commit velocity over time.
+- **🫧 Contributor Impact Scatter Matrix**: Bubble plot comparing Commits (X) vs Lines Added (Y), with bubble size representing Files Modified.
+
+#### Tab 2: 📈 Velocity & Rhythms
+- **Activity Timeline**: Interactive multi-line graph plotting commits, insertions, and deletions with zoomable date sliders.
+- **🗓️ Day-of-Week Commit Pattern**: Monday–Sunday commit frequency histogram.
+- **⏱️ 24-Hour Working Rhythm**: Hourly commit distribution bar chart (0h to 23h).
+- **🌅 Time-of-Day Cadence**: Morning (6am–12pm), Afternoon (12pm–6pm), Evening (6pm–12am), and Night Owl breakdown.
+
+#### Tab 3: 👤 Contributor Deep-Dive & Awards
+- **Contributor Profile Card**: Displays contributor name, commit share percentage, net lines, and active date span.
+- **Code Impact (Insertions vs Deletions)**: Comparative high-contrast bar chart (`#10b981` green vs `#f43f5e` red).
+- **🏆 Contributor Superlatives & Recognition Badges**:
+  - 🥇 *Commit Leader (MVP)*
+  - 🚀 *Heavy Lifter* (most code lines written)
+  - 🧹 *Refactor Champion* (most deletions/cleanup)
+  - 🌟 *Net Code Contributor* (highest positive codebase expansion)
+- **Contributor Ranking Leaderboard**: Ranked table with rank badges, commit share, files modified, additions, deletions, and net lines.
+
+#### Tab 4: 🏷️ Intent & Code Health
+- **🏷️ Conventional Commits Intent Breakdown**: Donut chart classifying commits by intent (`feat`, `fix`, `docs`, `refactor`, `test`, `style`, `chore`).
+- **📁 File Type / Extension Distribution**: Bar chart displaying files modified and code churn by extension (`.py`, `.md`, `.txt`, `.pdf`, `.json`).
+- **Detailed File Impact Table**: Lines added, deleted, and net change per format.
+
+#### Tab 5: 📜 Commit Explorer & Export
+- **Live Search**: Instant keyword search by commit message, author, or SHA.
+- **Single Commit Deep Inspector**: Select any commit SHA to inspect its timestamp, full message, files modified, and churn.
+- **1-Click Data Exporters**:
+  - 📥 **Export Contributor Summary (CSV)**
+  - 📥 **Export Commit History Log (CSV)**
+  - 📥 **Export Analytics JSON**: Structured JSON containing repository statistics and health scores.
 
 ---
 
@@ -83,17 +90,23 @@ In Assessment 3, the developer contribution analysis and filtering capability wa
 ```text
 Developer_Contribution_Visualizer/
 ├── app/
-│   └── main.py                   # Streamlit UI: layout, filtering controls, charts, and tables
+│   └── main.py                   # Streamlit Pro UI: themes, glassmorphic cards, charts, tabs, filters, and export
 ├── core/
-│   ├── __init__.py               # Core package initializer
-│   └── git_analyzer.py           # Business logic: extraction, aggregation, filtering, stats helpers
+│   ├── __init__.py               # Package initializer
+│   └── git_analyzer.py           # Git extraction engine: validation, aggregation, velocity, intent parser, health index, demo generator
 ├── output/
-│   └── Project assessment-2 Deliverable-1.pdf # Assessment documentation and report
+│   ├── LLM-interaction/         # LLM interaction archive (evidence of genuine project progression)
+│   │   ├── interaction-01.md
+│   │   ├── interaction-02.md
+│   │   ├── interaction-03.md
+│   │   ├── interaction-04.md
+│   │   └── interaction-05.md
+│   └── Project assessment-2 Deliverable-1.pdf
 ├── tests/
-│   └── test_git_analyzer.py      # Automated pytest test suite
+│   └── test_git_analyzer.py      # Automated unit tests covering all core analysis functions
 ├── .gitignore                    # Python, virtualenv, and IDE ignore rules
 ├── Assessment-2.md               # Deliverable specifications
-├── README.md                     # Complete project and feature documentation
+├── README.md                     # Complete project documentation
 └── requirements.txt              # Project dependencies
 ```
 
@@ -101,116 +114,21 @@ Developer_Contribution_Visualizer/
 
 ## How to Run the Application
 
-### 1. Prerequisites
-- **Python**: Version 3.10 or higher (Python 3.11 recommended)
-- **Git**: Installed and accessible in your system terminal
-
-### 2. Activate the Virtual Environment
-
-**Windows (PowerShell):**
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m streamlit run app/main.py
 ```
 
-**Windows (Command Prompt):**
-```cmd
-.venv\Scripts\activate.bat
-```
-
-**Linux / macOS:**
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Start the Dashboard
-```powershell
-streamlit run app/main.py
-```
-
-Open your browser at `http://localhost:8501`. Enter any local Git repository path (e.g. `D:\CLOUD PRO\CBCA321-PROJECT-ARNAV`) and click **Analyze**.
+Open your browser at [http://localhost:8501](http://localhost:8501).
 
 ---
 
 ## How to Run the Automated Tests
-
-Automated tests run against dynamically generated Git repositories created in temporary folders (`tmp_path`), testing multi-author history without modifying any user repositories.
-
-Run the test suite with verbose output:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
 ### Test Suite Results:
-
 ```text
-tests/test_git_analyzer.py::test_validate_repository PASSED              [ 12%]
-tests/test_git_analyzer.py::test_validate_repository_edge_cases PASSED   [ 25%]
-tests/test_git_analyzer.py::test_analysis PASSED                         [ 37%]
-tests/test_git_analyzer.py::test_analysis_empty_repo PASSED              [ 50%]
-tests/test_git_analyzer.py::test_analysis_invalid_path PASSED            [ 62%]
-tests/test_git_analyzer.py::test_filter PASSED                           [ 75%]
-tests/test_git_analyzer.py::test_multi_author_analysis_and_filtering PASSED [ 87%]
-tests/test_git_analyzer.py::test_get_developer_stats PASSED              [100%]
-
-============================== 8 passed in 6.27s ==============================
+============================= 9 passed in 37.70s ==============================
 ```
-
-### What Each Test Verifies:
-1. `test_validate_repository`: Verifies valid vs invalid repository paths.
-2. `test_validate_repository_edge_cases`: Verifies blank strings, whitespace, and non-directory files return `False`.
-3. `test_analysis`: Verifies commit extraction and metric aggregation.
-4. `test_analysis_empty_repo`: Verifies that initialized Git repos with zero commits return empty DataFrames safely.
-5. `test_analysis_invalid_path`: Verifies informative `ValueError` exceptions for missing directories.
-6. `test_filter`: Verifies developer filtering on a single-author repo.
-7. `test_multi_author_analysis_and_filtering`: Verifies multi-author extraction (`Alice` and `Bob`), individual author filtering, `All developers` fallback, and non-existent author safety.
-8. `test_get_developer_stats`: Verifies calculation of commits, additions, deletions, changed files, active days, and date ranges.
-
----
-
-## Architecture
-
-```text
-┌────────────────────────────────────────────────────────┐
-│                   Streamlit Dashboard                  │ (app/main.py)
-│  • Sidebar: Path input, Validation, Contributor Filter │
-│  • Contributor Profile & Share Banner                  │
-│  • 4 KPI Cards: Commits, Additions, Deletions, Files   │
-│  • Dynamic Charts: Impact & Timeline Velocity          │
-│  • Filtered Data Tables: Summary & Commit Details      │
-└───────────────────────────┬────────────────────────────┘
-                            │
-               calls analyze_repository()
-               calls filter_by_developer()
-               calls get_developer_stats()
-                            │
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│                   Git Analyzer Logic                   │ (core/git_analyzer.py)
-│  • Repository Path Validation                          │
-│  • Git Commit & Diff Stats Extraction                  │
-│  • Multi-author Aggregation & Filtering Logic          │
-│  • Metric Computation (Net lines, Active days, Dates)  │
-└───────────────────────────┬────────────────────────────┘
-                            │
-                   reads via GitPython
-                            │
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│                  Local Git Repository                  │ (.git metadata)
-└────────────────────────────────────────────────────────┘
-```
-
----
-
-## Key Learnings
-
-1. **Defensive API Contracts**: Git repositories in the wild have edge cases such as newly initialized empty repositories, bare repositories, and headless branches. Defensive error handling in the data extraction layer is essential to keep web interfaces responsive and stable.
-2. **Deterministic Multi-Author Fixtures**: Using `git.Actor` in pytest fixtures enables repeatable multi-developer testing of complex filtering and metric computations without external network dependencies.
-3. **Cohesive UI Reactivity**: A filtering feature is only complete when all analytical components—KPIs, comparison charts, time series, and raw logs—consistently reflect the selected filter criteria.
-4. **Separation of Presentation and Business Logic**: Keeping computation in `core/` and visualization in `app/` allows 100% of the analytical routines to be tested automatically through standard CI/CD frameworks.
